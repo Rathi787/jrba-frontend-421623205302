@@ -5,7 +5,7 @@ function addToCart(product) {
     const existing = cart.find(item => item.id === product.id);
 
     if (existing) {
-        existing.qty + 1;
+        existing.qty = existing.qty + 1;
     } else {
         cart.push({
             id: product.id,
