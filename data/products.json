@@ -1,0 +1,183 @@
+
+[
+  {
+    "id": "P01",
+    "name": "Foxtail Millet",
+    "category": "Millets",
+    "price": 160,
+    "inStock": true,
+    "image": "images/products/foxtail-millet.jpg",
+    "description": "Nutritious traditional foxtail millet."
+  },
+  {
+    "id": "P02",
+    "name": "Little Millet",
+    "category": "Millets",
+    "price": 120,
+    "inStock": true,
+    "image": "images/products/little-millet.jpg",
+    "description": "A wholesome millet for daily meals."
+  },
+  {
+    "id": "P03",
+    "name": "Pearl Millet",
+    "category": "Millets",
+    "price": 100,
+    "inStock": true,
+    "image": "images/products/pearl-millet.jpg",
+    "description": "Traditional pearl millet grains."
+  },
+  {
+    "id": "P04",
+    "name": "Groundnut Oil",
+    "category": "Oils",
+    "price": 250,
+    "inStock": true,
+    "image": "images/products/groundnut-oil.jpg",
+    "description": "Traditional groundnut cooking oil."
+  },
+  {
+    "id": "P05",
+    "name": "Cold Pressed Coconut Oil",
+    "category": "Oils",
+    "price": 220,
+    "inStock": true,
+    "image": "images/products/coconut-oil.jpg",
+    "description": "Natural coconut oil for everyday use."
+  },
+  {
+    "id": "P06",
+    "name": "Sesame Oil",
+    "category": "Oils",
+    "price": 280,
+    "inStock": true,
+    "image": "images/products/sesame-oil.jpg",
+    "description": "Traditional sesame oil."
+  },
+  {
+    "id": "P07",
+    "name": "Turmeric Powder",
+    "category": "Spices",
+    "price": 80,
+    "inStock": true,
+    "image": "images/products/turmeric-powder.jpg",
+    "description": "Aromatic turmeric powder."
+  },
+  {
+    "id": "P08",
+    "name": "Red Chilli Powder",
+    "category": "Spices",
+    "price": 90,
+    "inStock": true,
+    "image": "images/products/chilli-powder.jpg",
+    "description": "Naturally rich red chilli powder."
+  },
+  {
+    "id": "P09",
+    "name": "Organic Millet Cookies",
+    "category": "Snacks",
+    "price": 150,
+    "inStock": true,
+    "image": "images/products/millet-cookies.jpg",
+    "description": "Crunchy millet-based cookies."
+  },
+  {
+    "id": "P10",
+    "name": "Healthy Snack Mix",
+    "category": "Snacks",
+    "price": 180,
+    "inStock": false,
+    "image": "images/products/snack-mix.jpg",
+    "description": "A tasty mixture for snack time."
+  },
+  {
+    "id": "P11",
+    "name": "Organic Red Rice",
+    "category": "Rice",
+    "price": 160,
+    "inStock": true,
+    "image": "images/products/red-rice.jpg",
+    "description": "Traditional red rice for everyday meals."
+  },
+  {
+    "id": "P12",
+    "name": "Organic Black Rice",
+    "category": "Rice",
+    "price": 190,
+    "inStock": true,
+    "image": "images/products/black-rice.jpg",
+    "description": "Distinctive dark whole-grain rice."
+  },
+  {
+    "id": "P13",
+    "name": "Brown Rice",
+    "category": "Rice",
+    "price": 140,
+    "inStock": true,
+    "image": "images/products/brown-rice.jpg",
+    "description": "Whole-grain brown rice."
+  },
+  {
+    "id": "P14",
+    "name": "Green Gram",
+    "category": "Pulses",
+    "price": 110,
+    "inStock": true,
+    "image": "images/products/green-gram.jpg",
+    "description": "Whole green gram for traditional cooking."
+  },
+  {
+    "id": "P15",
+    "name": "Black Chickpeas",
+    "category": "Pulses",
+    "price": 100,
+    "inStock": true,
+    "image": "images/products/black-chickpeas.jpg",
+    "description": "Protein-rich black chickpeas."
+  },
+  {
+    "id": "P16",
+    "name": "Ragi Flour",
+    "category": "Flours",
+    "price": 120,
+    "inStock": true,
+    "image": "images/products/ragi-flour.jpg",
+    "description": "Fresh finger millet flour."
+  },
+  {
+    "id": "P17",
+    "name": "Wheat Flour",
+    "category": "Flours",
+    "price": 90,
+    "inStock": true,
+    "image": "images/products/wheat-flour.jpg",
+    "description": "Everyday whole wheat flour."
+  },
+  {
+    "id": "P18",
+    "name": "Almonds",
+    "category": "Nuts",
+    "price": 250,
+    "inStock": true,
+    "image": "images/products/almonds.jpg",
+    "description": "Crunchy almonds for snacking."
+  },
+  {
+    "id": "P19",
+    "name": "Cashew Nuts",
+    "category": "Nuts",
+    "price": 280,
+    "inStock": true,
+    "image": "images/products/cashews.jpg",
+    "description": "Premium cashew nuts."
+  },
+  {
+    "id": "P20",
+    "name": "Chia Seeds",
+    "category": "Seeds",
+    "price": 180,
+    "inStock": true,
+    "image": "images/products/chia-seeds.jpg",
+    "description": "Versatile chia seeds for healthy meals."
+  }
+]

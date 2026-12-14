@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Thendral Organics - Natural and organic food products.">
+
+    <title>Thendral Organics – Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/cart.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            Thendral<span> Organics</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="cart.html" class="cart-link">
+            🛒 Cart:
+            <span id="cart-count">0</span> items |
+            ₹<span id="cart-total">0.00</span>
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">PURE • NATURAL • ORGANIC</p>
+
+                <h1>Good Food.<br>Better Living.</h1>
+
+                <p>
+                    Discover nature's goodness with carefully selected
+                    organic products for a healthier lifestyle.
+                </p>
+
+                <a href="#products" class="primary-btn">
+                    Shop now
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- BENEFITS SECTION -->
+        <section class="benefits">
+
+            <div>
+                🌿
+                <h3>100% Natural</h3>
+                <p>Carefully selected products</p>
+            </div>
+
+            <div>
+                🚚
+                <h3>Fresh Delivery</h3>
+                <p>Delivered to your doorstep</p>
+            </div>
+
+            <div>
+                💚
+                <h3>Healthy Choices</h3>
+                <p>Goodness in every purchase</p>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="shop section" id="products">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">OUR COLLECTION</p>
+
+                <h2>Explore Our Products</h2>
+
+                <p>Bring home the goodness of nature.</p>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="shop-controls">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+
+            </div>
+
+            <!-- CATEGORY FILTERS -->
+            <div
+                class="category-list"
+                id="filter-buttons"
+                aria-label="Filter products by category"
+            >
+
+                <button
+                    class="category-btn active"
+                    data-category="All"
+                    aria-pressed="true"
+                >
+                    All
+                </button>
+
+            </div>
+
+            <!-- RESULT COUNT -->
+            <p id="result-count" aria-live="polite">
+                Loading products...
+            </p>
+
+            <!-- STATUS MESSAGE -->
+            <p id="status" role="status" aria-live="polite"></p>
+
+            <!-- PRODUCT GRID -->
+            <div class="product-grid" id="product-grid">
+
+                <p>Loading products...</p>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about section" id="about">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900"
+                    alt="Fresh vegetables and natural food products"
+                >
+
+            </div>
+
+            <div class="about-content">
+
+                <p class="eyebrow">OUR STORY</p>
+
+                <h2>Nature's Goodness, Delivered With Love.</h2>
+
+                <p>
+                    At Thendral Organics, we believe that healthy living
+                    begins with natural food. Our collection brings
+                    together traditional food products and everyday
+                    essentials for your family.
+                </p>
+
+                <a href="#products" class="primary-btn">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact section" id="contact">
+
+            <p class="eyebrow">GET IN TOUCH</p>
+
+            <h2>Let's Stay Connected</h2>
+
+            <p>Have questions about our products? Contact us.</p>
+
+            <a
+                href="mailto:hello@thendralorganics.example"
+                class="primary-btn"
+            >
+                Contact Us
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Thendral Organics</h2>
+
+        <p>Natural Goodness for a Healthier Tomorrow.</p>
+
+        <p>
+            Address: 12, Gandhipuram, Coimbatore – 641012
+        </p>
+
+        <p>
+            WhatsApp:
+            <a href="https://wa.me/919876543210">
+                98765 43210
+            </a>
+        </p>
+
+        <p>© 2026 Thendral Organics</p>
+
+    </footer>
+
+</body>
+
+</html>
