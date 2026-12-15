@@ -4,10 +4,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Thendral Organics - Natural and organic food products.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Thendral Organics – Shop</title>
+    <meta name="description" content="Thendral Organics - Shop natural and organic food products for a healthier lifestyle.">
+
+    <title>Thendral Organics | Natural Food Store</title>
 
     <link rel="stylesheet" href="css/style.css">
 
@@ -24,17 +25,17 @@
             Thendral<span> Organics</span>
         </a>
 
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#home">Home</a>
             <a href="#products">Products</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
 
-        <a href="cart.html" class="cart-link">
+        <a href="cart.html" class="cart-link" aria-label="View shopping cart">
             🛒 Cart:
             <span id="cart-count">0</span> items |
-            ₹<span id="cart-total">0.00</span>
+            <span id="cart-total">₹0.00</span>
         </a>
 
     </header>
@@ -48,7 +49,10 @@
 
                 <p class="eyebrow">PURE • NATURAL • ORGANIC</p>
 
-                <h1>Good Food.<br>Better Living.</h1>
+                <h1>
+                    Good Food.<br>
+                    Better Living.
+                </h1>
 
                 <p>
                     Discover nature's goodness with carefully selected
@@ -56,7 +60,7 @@
                 </p>
 
                 <a href="#products" class="primary-btn">
-                    Shop now
+                    Shop Now
                 </a>
 
             </div>
@@ -64,24 +68,36 @@
         </section>
 
         <!-- BENEFITS SECTION -->
-        <section class="benefits">
+        <section class="benefits" aria-label="Our benefits">
 
-            <div>
-                🌿
-                <h3>100% Natural</h3>
+            <div class="benefit-item">
+
+                <span class="benefit-icon" aria-hidden="true">🌿</span>
+
+                <h2>100% Natural</h2>
+
                 <p>Carefully selected products</p>
+
             </div>
 
-            <div>
-                🚚
-                <h3>Fresh Delivery</h3>
+            <div class="benefit-item">
+
+                <span class="benefit-icon" aria-hidden="true">🚚</span>
+
+                <h2>Fresh Delivery</h2>
+
                 <p>Delivered to your doorstep</p>
+
             </div>
 
-            <div>
-                💚
-                <h3>Healthy Choices</h3>
+            <div class="benefit-item">
+
+                <span class="benefit-icon" aria-hidden="true">💚</span>
+
+                <h2>Healthy Choices</h2>
+
                 <p>Goodness in every purchase</p>
+
             </div>
 
         </section>
@@ -102,11 +118,13 @@
             <!-- SEARCH -->
             <div class="shop-controls">
 
+                <label for="search-input">Search Products</label>
+
                 <input
                     type="search"
                     id="search-input"
                     placeholder="Search products..."
-                    aria-label="Search products"
+                    autocomplete="off"
                 >
 
             </div>
@@ -115,10 +133,12 @@
             <div
                 class="category-list"
                 id="filter-buttons"
+                role="group"
                 aria-label="Filter products by category"
             >
 
                 <button
+                    type="button"
                     class="category-btn active"
                     data-category="All"
                     aria-pressed="true"
@@ -128,7 +148,7 @@
 
             </div>
 
-            <!-- RESULT COUNT -->
+            <!-- PRODUCT RESULT COUNT -->
             <p id="result-count" aria-live="polite">
                 Loading products...
             </p>
@@ -136,7 +156,7 @@
             <!-- STATUS MESSAGE -->
             <p id="status" role="status" aria-live="polite"></p>
 
-            <!-- PRODUCT GRID -->
+            <!-- DYNAMIC PRODUCT GRID -->
             <div class="product-grid" id="product-grid">
 
                 <p>Loading products...</p>
@@ -153,6 +173,7 @@
                 <img
                     src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900"
                     alt="Fresh vegetables and natural food products"
+                    loading="lazy"
                 >
 
             </div>
@@ -161,7 +182,10 @@
 
                 <p class="eyebrow">OUR STORY</p>
 
-                <h2>Nature's Goodness, Delivered With Love.</h2>
+                <h2>
+                    Nature's Goodness,
+                    Delivered With Love.
+                </h2>
 
                 <p>
                     At Thendral Organics, we believe that healthy living
@@ -185,7 +209,9 @@
 
             <h2>Let's Stay Connected</h2>
 
-            <p>Have questions about our products? Contact us.</p>
+            <p>
+                Have questions about our products? Contact us.
+            </p>
 
             <a
                 href="mailto:hello@thendralorganics.example"
@@ -199,7 +225,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="footer">
 
         <h2>Thendral Organics</h2>
 
@@ -216,7 +242,9 @@
             </a>
         </p>
 
-        <p>© 2026 Thendral Organics</p>
+        <p class="copyright">
+            © 2026 Thendral Organics. All rights reserved.
+        </p>
 
     </footer>
 

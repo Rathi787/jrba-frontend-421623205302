@@ -1,4 +1,6 @@
 
+// AI-assisted (ChatGPT), checked by me
+
 let allProducts = [];
 let selectedCategory = "All";
 
@@ -8,65 +10,46 @@ const resultCount = document.getElementById("result-count");
 const filterButtons = document.getElementById("filter-buttons");
 const statusMessage = document.getElementById("status");
 
-// Weight options based on product category
-function getWeightOptions(product) {
-    const category = product.category.toLowerCase();
-
-    if (category === "millets" || category === "pulses") {
-        return ["250 g", "500 g", "1 kg", "2 kg"];
-    }
-
-    if (category === "rice") {
-        return ["500 g", "1 kg", "2 kg", "5 kg"];
-    }
-
-    if (category === "oils") {
-        return ["100 ml", "250 ml", "500 ml", "1 L"];
-    }
-
-    if (category === "spices") {
-        return ["50 g", "100 g", "250 g", "500 g"];
-    }
-
-    if (category === "snacks" || category === "nuts" || category === "seeds") {
-        return ["100 g", "250 g", "500 g"];
-    }
-
-    if (category === "flours") {
-        return ["250 g", "500 g", "1 kg"];
-    }
-
-    return ["250 g", "500 g", "1 kg"];
+// Format price in Indian currency
+function formatPrice(amount) {
+    return Number(amount).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR"
+    });
 }
 
-// Calculate price based on selected weight
-function getPriceMultiplier(weight) {
-    const value = parseFloat(weight);
-
-    if (weight.includes("ml")) return value / 1000;
-    if (weight.includes(" L")) return value;
-    if (weight.includes("kg")) return value;
-
-    return value / 1000;
-}
-
-// Load products
+// Load products from JSON
 async function loadProducts() {
     try {
+        statusMessage.textContent = "Loading products...";
+
         const response = await fetch("data/products.json");
 
         if (!response.ok) {
             throw new Error("Products could not be loaded");
         }
 
-        allProducts = await response.json();
+        const products = await response.json();
+
+        if (!Array.isArray(products)) {
+            throw new Error("Invalid product data");
+        }
+
+        allProducts = products;
 
         createCategoryButtons();
         displayProducts();
 
+        statusMessage.textContent = "";
+
     } catch (error) {
-        productGrid.innerHTML = "<p>Unable to load products.</p>";
-        console.error(error);
+        statusMessage.textContent =
+            "Sorry, products could not be loaded. Please refresh.";
+
+        productGrid.innerHTML = "";
+        resultCount.textContent = "";
+
+        console.error("Product loading error:", error);
     }
 }
 
@@ -74,7 +57,10 @@ async function loadProducts() {
 function createCategoryButtons() {
     const categories = [
         "All",
-        ...new Set(allProducts.map(product => product.category))
+        "Millets",
+        "Oils",
+        "Spices",
+        "Snacks"
     ];
 
     filterButtons.innerHTML = "";
@@ -82,10 +68,14 @@ function createCategoryButtons() {
     categories.forEach(category => {
         const button = document.createElement("button");
 
+        button.type = "button";
         button.textContent = category;
-
-        // Important: CSS styling class
         button.className = "category-btn";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(category === selectedCategory)
+        );
 
         if (category === selectedCategory) {
             button.classList.add("active");
@@ -101,11 +91,9 @@ function createCategoryButtons() {
     });
 }
 
-// Display products
+// Display filtered products
 function displayProducts() {
-    if (!productGrid) return;
-
-    const searchText = searchInput.value.toLowerCase();
+    const searchText = searchInput.value.trim().toLowerCase();
 
     const filteredProducts = allProducts.filter(product => {
         const matchesSearch =
@@ -121,22 +109,24 @@ function displayProducts() {
     productGrid.innerHTML = "";
 
     resultCount.textContent =
-        `${filteredProducts.length} products found`;
+        `Showing ${filteredProducts.length} of ${allProducts.length} products`;
+
+    if (filteredProducts.length === 0) {
+        productGrid.textContent =
+            "No products match your search.";
+        return;
+    }
 
     filteredProducts.forEach(product => {
-        const cart = getCart();
-        const weights = getWeightOptions(product);
-
         const card = document.createElement("article");
         card.className = "product-card";
 
-        // Product image
         const image = document.createElement("img");
         image.className = "product-image";
-        image.src = product.image;
+        image.src =
+            `https://placehold.co/300x200?text=${product.id}`;
         image.alt = product.name;
 
-        // Product details
         const details = document.createElement("div");
         details.className = "product-info";
 
@@ -147,125 +137,48 @@ function displayProducts() {
         category.className = "product-category";
         category.textContent = product.category;
 
-        // Weight selection
-        const weightLabel = document.createElement("label");
-        weightLabel.textContent = "Select Weight / Size";
-
-        const weightSelect = document.createElement("select");
-        weightSelect.className = "weight-select";
-
-        weights.forEach(weight => {
-            const option = document.createElement("option");
-            option.value = weight;
-            option.textContent = weight;
-            weightSelect.appendChild(option);
-        });
-
-        // Price
-        const price = document.createElement("h3");
+        const price = document.createElement("p");
         price.className = "product-price";
+        price.textContent = formatPrice(product.price);
 
-        function updatePrice() {
-            const multiplier = getPriceMultiplier(weightSelect.value);
-            const selectedPrice = product.price * multiplier;
-
-            price.textContent = `₹${selectedPrice.toFixed(2)}`;
-        }
-
-        weightSelect.addEventListener("change", updatePrice);
-        updatePrice();
-
-        // Cart actions
         const actions = document.createElement("div");
         actions.className = "product-actions";
 
-        const selectedWeight = weightSelect.value;
+        if (product.inStock === false) {
+            const stockMessage = document.createElement("p");
+            stockMessage.className = "stock-status out";
+            stockMessage.textContent = "Out of stock";
 
-        const cartItem = cart.find(item =>
-            item.id === product.id &&
-            item.weight === selectedWeight
-        );
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "add-btn";
+            button.textContent = "Add to cart";
+            button.disabled = true;
 
-        const quantity = cartItem ? cartItem.quantity : 0;
-
-        if (product.stock === false) {
-            const outOfStock = document.createElement("p");
-            outOfStock.textContent = "Out of Stock";
-            actions.appendChild(outOfStock);
-
-        } else if (quantity > 0) {
-            const added = document.createElement("span");
-            added.className = "added-label";
-            added.textContent = "✓ Added to Cart";
-
-            const controls = document.createElement("div");
-            controls.className = "quantity-controls";
-
-            const minus = document.createElement("button");
-            minus.textContent = "−";
-
-            const count = document.createElement("span");
-            count.className = "quantity-number";
-            count.textContent = quantity;
-
-            const plus = document.createElement("button");
-            plus.textContent = "+";
-
-            minus.addEventListener("click", () => {
-                changeQuantity(product.id, -1, selectedWeight);
-                displayProducts();
-            });
-
-            plus.addEventListener("click", () => {
-                changeQuantity(product.id, 1, selectedWeight);
-                displayProducts();
-            });
-
-            controls.append(minus, count, plus);
-            actions.append(added, controls);
+            actions.append(stockMessage, button);
 
         } else {
-            const addButton = document.createElement("button");
-            addButton.className = "add-btn";
-            addButton.textContent = "Add to Cart";
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "add-btn";
+            button.textContent = "Add to cart";
 
-            addButton.addEventListener("click", () => {
-                const multiplier =
-                    getPriceMultiplier(weightSelect.value);
-
-                addToCart(
-                    product.id,
-                    weightSelect.value,
-                    product.price * multiplier
-                );
-
-                displayProducts();
+            button.addEventListener("click", () => {
+                addToCart(product);
             });
 
-            actions.appendChild(addButton);
+            actions.appendChild(button);
         }
 
-        details.append(
-            name,
-            category,
-            weightLabel,
-            weightSelect,
-            price,
-            actions
-        );
-
+        details.append(name, category, price, actions);
         card.append(image, details);
+
         productGrid.appendChild(card);
     });
 }
 
-// Search products
-if (searchInput) {
-    searchInput.addEventListener("input", displayProducts);
-}
-
-// Refresh products when cart changes
-document.addEventListener("cartUpdated", displayProducts);
+// Search products while typing
+searchInput.addEventListener("input", displayProducts);
 
 // Start application
 loadProducts();

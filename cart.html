@@ -1,9 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="View and manage your Thendral Organics shopping cart.">
 
     <title>Shopping Cart – Thendral Organics</title>
 
@@ -28,21 +31,18 @@
             <a href="index.html#contact">Contact</a>
         </nav>
 
-        <a href="cart.html" class="cart-link">
+        <a href="cart.html" class="cart-link" aria-label="Shopping cart">
             🛒 Cart:
             <span id="cart-count">0</span> items
         </a>
 
     </header>
-    <button type="button" class="clear-cart-btn" onclick="clearCart()">
-    ✕ Clear All
-</button>
-
 
     <!-- CART MAIN SECTION -->
     <main class="cart-container">
 
         <div class="cart-heading">
+
             <div>
                 <h1>My Shopping Cart 🛒</h1>
                 <p>Review your selected products.</p>
@@ -51,8 +51,8 @@
             <a href="index.html#products" class="continue-shopping">
                 ← Continue Shopping
             </a>
-        </div>
 
+        </div>
 
         <!-- CART ITEMS -->
         <section class="cart-content">
@@ -60,6 +60,7 @@
             <div class="cart-products">
 
                 <div class="cart-section-heading">
+
                     <h2>Cart Items</h2>
 
                     <button
@@ -68,14 +69,14 @@
                         onclick="clearCart()">
                         ✕ Clear All
                     </button>
+
                 </div>
 
-                <div id="cartItems">
+                <div id="cartItems" aria-live="polite">
                     <p>Loading cart...</p>
                 </div>
 
             </div>
-
 
             <!-- ORDER SUMMARY -->
             <aside class="cart-summary">
@@ -104,7 +105,6 @@
 
     </main>
 
-
     <!-- FOOTER -->
     <footer class="footer">
 
@@ -114,7 +114,12 @@
 
         <p>12, Gandhipuram, Coimbatore – 641012</p>
 
-        <p>WhatsApp: 98765 43210</p>
+        <p>
+            WhatsApp:
+            <a href="https://wa.me/919876543210">
+                98765 43210
+            </a>
+        </p>
 
         <p>© 2026 Thendral Organics. All rights reserved.</p>
 
